@@ -1,0 +1,42 @@
+---
+// src/layouts/Base.astro
+import "../styles/global.css";
+
+const {
+  title = "PharmaCare — Your trusted pharmacy in Le Castellet",
+  description = "Personalized care, quality products, and friendly advice from your local pharmacy.",
+  ogImage = "/images/og-image.jpg"
+} = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <link rel="icon" href="/icon.png" />
+
+    <!-- Twitter Meta -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <slot />
+
+    <!-- AOS JS -->
+    <script>
+      // @ts-ignore
+      document.addEventListener('DOMContentLoaded', () => {
+        AOS.init({
+          once: true,
+          duration: 700,
+          easing: 'ease-out-cubic',
+          offset: 60
+        });
+      });
+    </script>
+  </body>
+</html>

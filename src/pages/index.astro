@@ -1,0 +1,63 @@
+---
+/* src/pages/index.astro */
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+import Footer from "../components/Footer.astro";
+const meta = {
+  title: "PharmaCare — Your trusted pharmacy in Le Castellet",
+  description:
+    "Friendly pharmacists, tailored guidance, and a curated range of medicines and wellness products. Visit PharmaCare in Le Castellet."
+};
+---
+<Layout {...meta}>
+  <Navbar />
+
+  <main>
+    <Hero image="/images/hero.jpg" />
+
+    <Section
+      id="services"
+      title="Our services"
+      content="We offer prescription fulfillment, health consultations, medication reviews, vaccination services, and personalized guidance for your well‑being."
+      image="/images/services.jpg"
+      icon="fa-solid fa-stethoscope"
+    />
+
+    <Section
+      id="products"
+      title="Products"
+      content="Explore trusted medications, supplements, dermo‑cosmetics, and essential wellness items from reputable brands."
+      image="/images/products.jpg"
+      icon="fa-solid fa-pills"
+      reverse={true}
+    />
+
+    <Section
+      id="about"
+      title="About us"
+      content="For over 20 years, we’ve served the Le Castellet community with care, expertise, and a commitment to your health."
+      image="/images/team.jpg"
+      icon="fa-solid fa-people-group"
+    >
+      <p>Our pharmacists are always available for advice—no appointment needed.</p>
+    </Section>
+
+    <Section
+      id="contact"
+      title="Contact us"
+      content="Questions, refills, or advice? Send us a message and we’ll get back to you shortly."
+      image="/images/contact.jpg"
+      icon="fa-regular fa-envelope"
+      reverse={true}
+    >
+      <p class="lead" style="margin-top:0.5rem;">
+        Or reach us at <a href="tel:+33494000000">+33 4 94 00 00 00</a> • <a href="mailto:contact@pharmacare.fr">contact@pharmacare.fr</a>
+      </p>
+    </Section>
+  </main>
+
+  <Footer />
+</Layout>
+

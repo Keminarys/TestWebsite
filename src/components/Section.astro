@@ -1,0 +1,14 @@
+---
+// Section.astro
+const { id, title, content, image, icon, reverse = false } = Astro.props;
+---
+<section id={id} class="section" data-aos="fade-up">
+  <div class={`container ${reverse ? 'reverse' : ''}`}>
+    <img src={image} alt={title} />
+    <div class="text">
+      <h2><i class={icon}></i> {title}</h2>
+      <p>{content}</p>
+      <slot />
+    </div>
+  </div>
+</section>

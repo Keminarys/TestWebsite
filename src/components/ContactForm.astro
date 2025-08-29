@@ -1,0 +1,48 @@
+---
+/* src/components/ContactForm.astro */
+const { successMessage = "Thanks! We’ll reply as soon as possible." } = Astro.props;
+---
+<form
+  name="contact"
+  method="POST"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  class="form"
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <p style="display:none">
+    <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+  </p>
+
+  <div>
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" required />
+  </div>
+
+  <div>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" required />
+  </div>
+
+  <div>
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5" required></textarea>
+  </div>
+
+  <button type="submit" class="btn primary">
+    <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Send message
+  </button>
+
+  <p class="lead" id="form-success" hidden>{successMessage}</p>
+</form>
+
+<script is:raw>
+  // Optional: Show a simple success message without a new page.
+  document.addEventListener('submit', function(e) {
+    const form = e.target;
+    if (!form || form.getAttribute('name') !== 'contact') return;
+    // Allow Netlify to handle submission; provide instant UI feedback
+    const success = form.querySelector('#form-success');
+    if (success) success.hidden = false;
+  });
+</script>

@@ -1,0 +1,136 @@
+---
+/* src/components/Navbar.astro */
+---
+<nav class="navbar" role="navigation" aria-label="Main">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">
+      <i class="fa-solid fa-notes-medical"></i>
+      <span>PharmaCare</span>
+    </a>
+
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#contact" class="cta">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+.navbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 84px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  z-index: 1000;
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 84px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+.brand i {
+  color: var(--primary);
+  font-size: 1.3rem;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+}
+.nav-links a:hover {
+  background: #eef7fb;
+  color: var(--primary-dark);
+}
+.nav-links a.cta {
+  background: var(--primary);
+  color: var(--white);
+}
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  font-size: 1.4rem;
+  color: var(--primary-dark);
+  cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .nav-links {
+    position: absolute;
+    top: 84px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    flex-direction: column;
+    gap: 0;
+    transform-origin: top;
+    transform: scaleY(0);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .nav-links li {
+    border-top: 1px solid #eef2f4;
+  }
+  .nav-links a {
+    display: block;
+    padding: 1rem 1.25rem;
+  }
+  .nav-links.open {
+    transform: scaleY(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+</style>
+
+<script is:raw>
+  // Simple mobile menu toggle
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector('.nav-toggle');
+    const list = document.querySelector('.nav-links');
+    if (!btn || !list) return;
+    btn.addEventListener('click', () => {
+      const open = list.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    list.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => {
+        list.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      })
+    );
+  });
+</script>

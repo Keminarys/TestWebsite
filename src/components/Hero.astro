@@ -1,0 +1,47 @@
+---
+/* src/components/Hero.astro */
+const { title = "Welcome to PharmaCare", subtitle = "Your health, our priority.", ctaHref = "#contact", image = "/images/hero.jpg" } = Astro.props;
+---
+<section id="home" class="hero">
+  <div class="container grid grid-2">
+    <div class="hero-copy" data-aos="fade-right">
+      <h1>{title}</h1>
+      <p class="lead">Personalized care, trusted pharmacists, and curated wellness products right here in Le Castellet.</p>
+      <div class="hero-cta">
+        <a href={ctaHref} class="btn primary">Get in touch</a>
+        <a href="#services" class="btn">Our services</a>
+      </div>
+    </div>
+    <div class="hero-media" data-aos="fade-left">
+      <img src={image} alt="Pharmacy team assisting a customer" class="rounded" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<style>
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: var(--white);
+  padding: 4.5rem 0 3.5rem 0;
+}
+.hero h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+.hero .lead {
+  color: #eaf9ff;
+}
+.hero-cta {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.hero .btn {
+  box-shadow: none;
+}
+.hero-media img {
+  border: 4px solid rgba(255, 255, 255, 0.25);
+}
+</style>

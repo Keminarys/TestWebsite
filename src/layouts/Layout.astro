@@ -1,0 +1,13 @@
+---
+// src/layouts/Layout.astro
+import Base from './Base.astro';
+
+const {
+  title = "PharmaCare — Your trusted pharmacy in Le Castellet",
+  description = "Personalized care, quality products, and friendly advice from your local pharmacy.",
+  ogImage = "/images/og-image.jpg"
+} = Astro.props;
+---
+<Base {title} {description} {ogImage}>
+  <slot />
+</Base>

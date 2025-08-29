@@ -1,0 +1,222 @@
+/* src/styles/global.css */
+
+/* ================================
+   CSS Variables
+================================ */
+:root {
+  --primary: #0077b6;
+  --primary-dark: #023e8a;
+  --accent: #90e0ef;
+  --bg: #f8f9fa;
+  --text: #212529;
+  --muted: #6c757d;
+  --white: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --radius: 14px;
+  --container: 1100px;
+}
+
+/* ================================
+   Reset & Base Styles
+================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ================================
+   Layout Utilities
+================================ */
+.container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: min(100% - 2rem, var(--container));
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.container.reverse {
+  flex-direction: row-reverse;
+}
+
+.section {
+  padding: 4rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  background-color: #f9f9f9;
+}
+
+main {
+  padding-top: 84px; /* navbar offset */
+}
+
+/* ================================
+   Typography
+================================ */
+h2,
+.text h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.text {
+  flex: 1;
+  padding: 1rem;
+  max-width: 600px;
+}
+
+.text p,
+.lead {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.center {
+  text-align: center;
+}
+
+/* ================================
+   Buttons
+================================ */
+.btn {
+  display: inline-block;
+  background: var(--white);
+  color: var(--primary);
+  border: 2px solid var(--white);
+  padding: 0.75rem 1.25rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+/* ================================
+   Cards
+================================ */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+}
+
+/* ================================
+   Grid System
+================================ */
+.grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.grid-2 {
+  grid-template-columns: 1.1fr 0.9fr;
+}
+
+@media (max-width: 900px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================
+   Images
+================================ */
+img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+img.rounded {
+  border-radius: 12px;
+}
+
+img:not(.rounded) {
+  max-width: 400px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ================================
+   Forms
+================================ */
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form label {
+  font-weight: 600;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #dfe3e6;
+  border-radius: 10px;
+  background: var(--white);
+  font: inherit;
+  transition: border 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.15);
+}
+
+.form button {
+  justify-self: start;
+}
+
+/* ================================
+   Footer
+================================ */
+footer {
+  background: var(--primary-dark);
+  color: var(--white);
+  padding: 2.5rem 0;
+  margin-top: 3rem;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}

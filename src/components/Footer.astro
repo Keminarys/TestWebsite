@@ -1,0 +1,27 @@
+---
+/* src/components/Footer.astro */
+---
+<footer role="contentinfo">
+  <div class="container">
+    <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+      <div>
+        <h3 style="margin-top:0;">PharmaCare</h3>
+        <p class="lead">123 Rue Santé, 83330 Le Castellet</p>
+        <p class="lead">+33 4 94 00 00 00 • contact@pharmacare.fr</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0;">Opening hours</h3>
+        <p class="lead">Mon–Sat: 8:00–19:00</p>
+        <p class="lead">Sun: Closed</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0;">Follow us</h3>
+        <p>
+          <a href="https://www.twentyonepilotsstore.fr/" aria-label="Facebook"><i class="fa-brands fa-facebook"></i> Facebook</a><br />
+          <a href="https://www.twentyonepilotsstore.fr/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        </p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:1rem;">© {new Date().getFullYear()} PharmaCare. All rights reserved.</p>
+  </div>
+</footer>
